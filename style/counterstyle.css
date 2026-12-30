@@ -1,0 +1,229 @@
+/* Dark minimal palette: matte obsidian surfaces, crisp ivory ink, muted gold accent */
+:root {
+  --surface-canvas: #0b0c0f;
+  --surface-panel: #12141a;
+  --surface-control: #1b1e26;
+
+  --ink-strong: #f4f4f6;
+  --ink-soft: #b4bac6;
+  --ink-muted: #8b92a1;
+
+  --hairline: #252934;
+  --hairline-strong: #3a4052;
+  --accent: #d6b676;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-block-size: 100svh;
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--ink-strong);
+  background-color: var(--surface-canvas);
+}
+
+.page {
+  min-block-size: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1.25rem;
+  padding-block: 2rem;
+}
+
+/* Architectural flat panel with a single accent top edge instead of drop shadows */
+.counter-card {
+  inline-size: 100%;
+  max-inline-size: 25.5rem;
+  padding-inline: 1.5rem;
+  padding-block: 2rem;
+  background-color: var(--surface-panel);
+  border: 1px solid var(--hairline);
+  border-block-start: 2px solid var(--accent);
+  border-radius: 0.25rem;
+}
+
+/* Split baseline header: title left, task label right */
+.counter-header {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  margin-block-end: 2rem;
+}
+
+.counter-header h1 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--ink-strong);
+}
+
+.counter-eyebrow {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+/* Open hairline-framed display instead of a shaded box */
+.counter-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block: 2.5rem;
+  margin-block-end: 2rem;
+  border-block: 1px solid var(--hairline);
+}
+
+.count-value {
+  display: block;
+  max-inline-size: 100%;
+  font-family:
+    ui-monospace, "Cascading Code", "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size: clamp(3.5rem, 14vw, 5.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--ink-strong);
+  overflow-wrap: anywhere;
+  transition: color 180ms ease;
+}
+
+.count-value[data-at-zero="true"] {
+  color: var(--ink-muted);
+}
+
+/*The Hidden via visibility + opacity so space stays reserved with zero layout shift, lol ;) */
+.count-hint {
+  margin: 0;
+  min-block-size: 1.25rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease;
+}
+
+.count-hint[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Here: Flexbox controls: vertical stack on narrow screens, equal horizontal row at 448px+ */
+.counter-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 2.875rem;
+  padding-inline: 1rem;
+  padding-block: 0.625rem;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  border-radius: 0.25rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    opacity 160ms ease;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: var(--surface-canvas);
+  background-color: var(--ink-strong);
+  border-color: var(--ink-strong);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.btn-secondary {
+  color: var(--ink-strong);
+  background-color: var(--surface-control);
+  border-color: var(--hairline-strong);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  border-color: var(--ink-soft);
+}
+
+.btn-ghost {
+  color: var(--ink-soft);
+  background-color: transparent;
+  border-color: var(--hairline);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  color: var(--ink-strong);
+  border-color: var(--hairline-strong);
+}
+
+@media (min-width: 28rem) {
+  .counter-card {
+    padding-inline: 2rem;
+    padding-block: 2.25rem;
+  }
+
+  .counter-controls {
+    flex-direction: row;
+  }
+
+  .btn {
+    flex: 1 1 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}

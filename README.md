@@ -8,6 +8,7 @@ A minimalistic counter application built with vanilla HTML, CSS, and JavaScript 
 - Wires click event listeners for **Increment**, **Decrement**, and **Reset** controls.
 - Strictly prevents the counter from going below `0` in both JavaScript state and UI control states.
 - Uses a restrained, responsive dark editorial design with keyboard and screen-reader support.
+
 ## Key Technical Decisions
 
 - **Single source of truth (`js/counter.js`):** Keeps `count` in JavaScript state (`MIN_COUNT = 0`) and pushes every update through one centralized `render()` function instead of parsing the displayed number back from the DOM.

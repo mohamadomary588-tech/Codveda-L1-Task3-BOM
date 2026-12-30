@@ -1,44 +1,43 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
     <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Minimalistic vanilla JavaScript counter application demonstrating DOM manipulation, event handling, and non-negative state bounds." />
         <title>Counter App | Basic DOM Manipulation</title>
-        <link rel="stylesheet" href="./style/counterstyle.css">
+        <link rel="stylesheet" href="./style/counterstyle.css" />
         <script src="./js/counter.js" defer></script>
     </head>
     <body>
         <main class="page">
             <section class="counter-card" aria-labelledby="counter-title">
                 <header class="counter-header">
-                    <p class="counter-eyebrow">
-                        Level 1 - Task 3
-                    </p>
-                    <h1 id="counter-title">
-                        Counter
-                    </h1>
+                    <p class="counter-eyebrow">Level 1 · Task 3</p>
+                    <h1 id="counter-title">Counter</h1>
                 </header>
 
                 <div class="counter-display">
                     <output
-                        id="count-live"
+                        id="count-value"
+                        class="count-value"
                         aria-live="polite"
-                        aria-atomic="true"
-                        class="count-value">
-                        0
-                    </output>
+                        aria-atomic="true">0</output>
                     <p id="count-hint" class="count-hint" aria-live="polite">
-                        Minimum Value is 0
+                        Minimum value is 0
                     </p>
                 </div>
 
-                <div class="counter-controls" role="group" aria-live="polite">
+                <div class="counter-controls" role="group"
+                    aria-label="Counter controls">
                     <button
+                        type="button"
                         id="decrement-btn"
-                        class="btn btn-danger"
+                        class="btn btn-secondary"
                         aria-label="Decrement count"
-                        disabled
-                        type="button">Decrement
+                        disabled>
+                        Decrement
                     </button>
 
                     <button
@@ -48,13 +47,12 @@
                         aria-label="Reset count to zero"
                         disabled>
                         Reset
-
                     </button>
 
                     <button
                         type="button"
                         id="increment-btn"
-                        class="bnt btn-success"
+                        class="btn btn-primary"
                         aria-label="Increment count">
                         Increment
                     </button>
